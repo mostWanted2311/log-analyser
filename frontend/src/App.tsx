@@ -19,7 +19,8 @@ export default function App() {
   const [chatBusy, setChatBusy] = useState(false);
   const [outcomes, setOutcomes] = useState<Record<string, string>>({});
   const [expandedEvidence, setExpandedEvidence] = useState<string | null>(null);
-
+  const [errormessage, setErrormessage] = useState("");
+  console.log(errormessage);
   useEffect(() => {
     let active = true;
     fetch(`${API}/api/health`).then((response) => response.json()).then((body) => { if (active) { setProvider(body.ai_provider); setSizeLimit(body.max_upload_mb ?? 10); } }).catch(() => { if (active) setProvider("offline"); });
